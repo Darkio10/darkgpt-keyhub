@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DarkGPT KeyHub</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="logo">DARK<span>GPT</span></div><div class="sub">KEYHUB · API GATEWAY</div></header>
+<main>
+<section class="hero"><p class="tag">SELF-HOSTED AI GATEWAY</p><h1>Une API.<br><span>Plusieurs IA.</span></h1><p>Gère les clés fournisseurs côté serveur et distribue des clés DarkGPT aux applications autorisées.</p></section>
+<section class="panel">
+<h2>Connexion administrateur</h2>
+<label>Jeton administrateur<input id="admin" type="password" autocomplete="off" placeholder="ADMIN_TOKEN"></label>
+<div class="actions"><button id="load">Ouvrir le tableau de bord</button><span id="status"></span></div>
+</section>
+<div id="dashboard" hidden>
+<section class="panel">
+<h2>Ajouter un fournisseur</h2>
+<div class="grid">
+<label>Identifiant<input id="pid" placeholder="groq"></label>
+<label>URL de base<input id="url" placeholder="https://api.groq.com/openai/v1"></label>
+<label>Clé API fournisseur<input id="secret" type="password" placeholder="Clé secrète"></label>
+<label>Modèles autorisés<input id="models" placeholder="llama-3.3-70b-versatile, llama-3.1-8b-instant"></label>
+</div>
+<button id="addProvider">Enregistrer le fournisseur</button>
+<p class="hint">URL de base sans /chat/completions. Compatible avec les fournisseurs proposant l'API Chat Completions OpenAI.</p>
+<div id="providers" class="items"></div>
+</section>
+<section class="panel">
+<h2>Créer une clé DarkGPT</h2>
+<label>Nom / application<input id="label" placeholder="Mon site web"></label>
+<button id="create">Générer une clé client</button>
+<div id="newkey" class="key" hidden></div>
+<div id="clients" class="items"></div>
+</section>
+<section class="panel">
+<h2>Utilisation</h2>
+<pre>POST /v1/chat/completions
+Authorization: Bearer dgh_VOTRE_CLE
+Content-Type: application/json</pre>
+<pre>{
+  "model": "groq/llama-3.3-70b-versatile",
+  "messages": [{"role":"user","content":"Salut"}]
+}</pre>
+<p class="hint">Liste des modèles : GET /v1/models · Santé : GET /health</p>
+</section>
+</div>
+<footer>DarkGPT KeyHub · Hébergé sur ton serveur · Les secrets ne sont jamais affichés après sauvegarde.</footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
